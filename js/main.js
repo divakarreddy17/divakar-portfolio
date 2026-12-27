@@ -1,140 +1,74 @@
-// ================================================================
-// MAIN.JS — Nav, Scroll-Reveal, PDF Modal, Download
-// Edit this file to customize interactions
-// ================================================================
+const root = document.documentElement;
+const theme = document.querySelector('#theme');
 
-// ────────────────────────────────────────────
-// PDF RESUME PATH
-// Change this if you rename or move the PDF
-// ────────────────────────────────────────────
-var RESUME_PATH = './Divakar_Resume.pdf';
 
-// ── MOBILE NAV ─────────────────────────────
-(function(){
-    var hamburger = document.getElementById('hamburger');
-    var navLinks  = document.getElementById('navLinks');
-    if(hamburger && navLinks){
-        hamburger.addEventListener('click', function(){
-            navLinks.classList.toggle('open');
-        });
-        var links = navLinks.querySelectorAll('a');
-        for(var i=0; i<links.length; i++){
-            links[i].addEventListener('click', function(){
-                navLinks.classList.remove('open');
-            });
-        }
+root.classList.add('ready');
+
+function setTheme(dark) {
+  root.classList.toggle('dark', dark);
+  theme.setAttribute('aria-pressed', String(dark));
+  theme.textContent = dark ? '☀' : '☾';
+}
+let dark = matchMedia('(prefers-color-scheme: dark)').matches;
+try {
+  const saved = localStorage.getItem('theme');
+  if (saved) dark = saved === 'dark';
+} catch {}
+setTheme(dark);
+theme.onclick = () => {
+  dark = !dark;
+  setTheme(dark);
+  try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+};
+
+const filters = document.querySelectorAll('.filters button');
+for (const filter of filters) {
+  filter.onclick = () => {
+    for (const item of filters) item.setAttribute('aria-pressed',String(item === filter));
+    for (const card of document.querySelectorAll('.project')) {
+      card.hidden = filter !== filters[0] && card.dataset.lang !== filter.textContent;
     }
-})();
+  };
+}
 
-// ── SCROLL-REVEAL ANIMATION ────────────────
-(function(){
-    var revealObserver = new IntersectionObserver(function(entries){
-        entries.forEach(function(entry){
-            if(entry.isIntersecting){
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
-        });
-    }, {threshold: 0.15});
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+if (!reduced.matches) {
+  const title = document.querySelector('.hero h1');
+  if (title) {
+    const value = title.textContent;
+    title.setAttribute('aria-label',value);
+    title.style.minHeight = title.offsetHeight + 'px';
+    let count = value.indexOf('&');
+    const timer = setInterval(() => {
+      title.textContent = value.slice(0, ++count);
+      if (count >= value.length) {
+        clearInterval(timer);
+        title.style.minHeight = '';
+      }
+    }, 85);
+  }
+  for (const rail of document.querySelectorAll('.rail')) {
+    let direction = 1;
+    setInterval(() => {
+      if (document.hidden || reduced.matches || rail.matches(':hover,:focus-within') || rail.previousElementSibling?.matches('.controls:focus-within')) return;
+      if (rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1) direction = -1;
+      if (rail.scrollLeft <= 0) direction = 1;
+      rail.scrollBy({left:direction * (rail.firstElementChild.offsetWidth + 18),behavior:'smooth'});
+    },4500);
+  }
+}
 
-    var elements = document.querySelectorAll(
-        'section > .container, #hero .hero-content, .project-card, .timeline-item, .skill-category, .edu-card, .cert-item, .stat-card'
-    );
-    elements.forEach(function(el){
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(30px)';
-        el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
-        revealObserver.observe(el);
-    });
-
-    // Hero appears immediately
-    setTimeout(function(){
-        var hero = document.querySelector('#hero .hero-content');
-        if(hero){ hero.style.opacity = '1'; hero.style.transform = 'translateY(0)'; }
-    }, 200);
-})();
-
-// ── PDF MODAL ──────────────────────────────
-(function(){
-    var modal    = document.getElementById('pdfModal');
-    var embed    = document.getElementById('pdfEmbed');
-    var fallback = document.getElementById('pdfFallback');
-    var modalTimeout = null;
-
-    // --- OPEN MODAL ---
-    window.openPdfModal = function(){
-        if(!modal || !embed){ return; }
-        embed.src = RESUME_PATH;
-        modal.classList.add('open');
-        document.body.style.overflow = 'hidden';
-
-        // Fallback: if embed doesn't trigger onload within 3s, show fallback link
-        if(fallback){ fallback.classList.remove('show'); }
-        embed.removeAttribute('data-loaded');
-
-        if(modalTimeout){ clearTimeout(modalTimeout); }
-        modalTimeout = setTimeout(function(){
-            if(!embed.getAttribute('data-loaded') && fallback){
-                fallback.classList.add('show');
-            }
-        }, 3000);
-
-        embed.onload = function(){
-            embed.setAttribute('data-loaded', '1');
-            if(modalTimeout){ clearTimeout(modalTimeout); }
-            if(fallback){ fallback.classList.remove('show'); }
-        };
+for (const controls of document.querySelectorAll('.controls')) {
+  const rail = controls.nextElementSibling;
+  for (const [i, button] of [...controls.children].entries()) {
+    button.onclick = () => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      const step = rail.firstElementChild.offsetWidth + 18;
+      let left = rail.scrollLeft + (i ? step : -step);
+      if (i && rail.scrollLeft >= max - 1) left = 0;
+      if (!i && rail.scrollLeft <= 1) left = max;
+      rail.scrollTo({left,behavior:reduced.matches ? 'instant' : 'smooth'});
     };
+  }
+}
 
-    // --- CLOSE MODAL ---
-    window.closePdfModal = function(){
-        if(!modal){ return; }
-        if(modalTimeout){ clearTimeout(modalTimeout); modalTimeout = null; }
-        modal.classList.remove('open');
-        document.body.style.overflow = '';
-        if(fallback){ fallback.classList.remove('show'); }
-        // Clear embed after transition
-        setTimeout(function(){
-            if(embed){ embed.src = ''; embed.removeAttribute('data-loaded'); }
-        }, 350);
-    };
-
-    // --- CLOSE ON OVERLAY CLICK ---
-    if(modal){
-        modal.addEventListener('click', function(e){
-            if(e.target === modal){ window.closePdfModal(); }
-        });
-    }
-
-    // --- CLOSE ON ESCAPE ---
-    document.addEventListener('keydown', function(e){
-        if(e.key === 'Escape' && modal && modal.classList.contains('open')){
-            window.closePdfModal();
-        }
-    });
-
-    // --- WIRE UP CLOSE BUTTON ---
-    var closeBtn = document.querySelector(".pdf-modal-close");
-    if(closeBtn){
-        closeBtn.addEventListener("click", function(e){
-            e.preventDefault();
-            window.closePdfModal();
-        });
-    }
-    // --- WIRE UP VIEW BUTTON ---
-    var viewBtn = document.getElementById('viewResumeBtn');
-    if(viewBtn){
-        viewBtn.addEventListener('click', function(e){
-            e.preventDefault();
-            window.openPdfModal();
-        });
-    }
-})();
-
-// ── CONSOLE WELCOME ────────────────────────
-console.log('%c👋 Welcome to Divakara K N Portfolio %c| %cStatistical Programmer',
-    'color:#00d4ff;font-size:18px;',
-    '',
-    'color:#7b5cff;');
-console.log('%cAll resume actions are working. Edit js/main.js to customize.',
-    'color:#9898b0;');

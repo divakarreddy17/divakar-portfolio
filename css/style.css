@@ -20,7 +20,7 @@ nav a:hover,nav a[aria-current]{color:var(--blue);background:var(--soft);border-
 h1,.role{font-family:"JetBrains Mono",Consolas,monospace}
 h1{font-size:clamp(32px,3vw,42px);line-height:1.16;letter-spacing:-.025em;margin:0 0 16px;background:linear-gradient(105deg,var(--blue),var(--purple) 85%);color:transparent;background-clip:text}
 .role{font-size:clamp(15px,1.3vw,18px);font-weight:bold}
-.role span{color:var(--blue);border-right:2px solid;padding-right:3px}
+.location{margin-top:6px;color:var(--muted);font-size:14px}
 p,dd{color:var(--muted)}
 .hero p{max-width:640px;font:13px/1.75 "JetBrains Mono",Consolas,monospace;margin:18px 0 30px}
 .actions{flex-wrap:wrap}

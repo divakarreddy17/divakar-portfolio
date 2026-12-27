@@ -82,3 +82,8 @@ for (const rail of document.querySelectorAll('.gallery')) {
   }
   requestAnimationFrame(advance);
 }
+
+for (const cover of document.querySelectorAll('.cover')) {
+  cover.addEventListener('error', () => { cover.hidden = true; });
+  if (cover.complete && !cover.naturalWidth) cover.hidden = true;
+}

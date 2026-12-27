@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" font-family="Arial,sans-serif" fill="#183051">
+<rect width="480" height="300" fill="#fff"/>
+<text x="24" y="36" font-size="21" font-weight="bold">Disease surveillance</text>
+<path d="M32 70H450" stroke="#d9e5f0"/><path d="M32 115H450" stroke="#d9e5f0"/><path d="M32 160H450" stroke="#d9e5f0"/><path d="M32 205H450" stroke="#d9e5f0"/><path d="M32 250H450" stroke="#d9e5f0"/>
+<path d="M32 130H450" stroke="#e37636" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="32" y="118" fill="#ae4a14">Alert threshold</text>
+<polyline points="32,212 57,195 82,226 107,203 132,211 157,170 182,193 207,152 232,178 257,136 282,94 307,140 332,72 357,102 382,153 407,169 432,146 450,170" stroke="#1863d7" stroke-width="4" fill="none"/>
+<g fill="#f07539"><circle cx="282" cy="94" r="6"/><circle cx="332" cy="72" r="6"/><circle cx="357" cy="102" r="6"/></g>
+<text x="32" y="280">Illustrative time series</text>
+</svg>

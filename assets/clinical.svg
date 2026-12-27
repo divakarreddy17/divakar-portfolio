@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" font-family="Arial,sans-serif" fill="#183051">
+<rect width="480" height="300" fill="#fff"/>
+<text x="24" y="36" font-size="21" font-weight="bold">Glycohemoglobin model</text>
+
+<g fill="none" stroke-width="28"><circle cx="128" cy="163" r="83" stroke="#e1ebf8"/>
+<circle cx="128" cy="163" r="83" stroke="#1267df" pathLength="100" stroke-dasharray="58.85 41.15" transform="rotate(-90 128 163)"/></g>
+<text x="128" y="172" text-anchor="middle" font-size="28" font-weight="bold">58.85%</text>
+<g font-size="18"><circle cx="258" cy="138" r="7" fill="#1267df"/><text x="276" y="144">Explained variation</text>
+<circle cx="258" cy="181" r="7" fill="#e1ebf8"/><text x="276" y="187">Residual variation</text></g>
+</svg>

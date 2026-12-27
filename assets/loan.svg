@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" font-family="Arial,sans-serif" fill="#183051">
+<rect width="480" height="300" fill="#fff"/>
+<text x="24" y="36" font-size="21" font-weight="bold">Loan approval probability</text>
+<text x="455" y="35" text-anchor="end" font-size="15" fill="#596e86">Illustration</text>
+<path d="M40 70H448" stroke="#d9e5f0"/><path d="M40 115H448" stroke="#d9e5f0"/><path d="M40 160H448" stroke="#d9e5f0"/><path d="M40 205H448" stroke="#d9e5f0"/><path d="M40 250H448" stroke="#d9e5f0"/>
+<path d="M40 240C280 240 180 80 448 80V250H40Z" fill="#eaf3ff"/>
+<path d="M40 240C280 240 180 80 448 80" fill="none" stroke="#1863d7" stroke-width="5"/>
+<path d="M233 250V160H40" fill="none" stroke="#e37636" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="233" cy="160" r="7" fill="#e37636"/>
+<text x="45" y="147">Decision threshold</text>
+<text x="40" y="278">Lower credit score</text><text x="448" y="278" text-anchor="end">Higher credit score</text>
+</svg>

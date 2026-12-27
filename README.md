@@ -14,4 +14,4 @@ Replace Divakar_Resume.pdf in place to update the embedded viewer and downloads.
 
 ## Skills and charts
 All three homepage rows use the shared gallery script. Icons use Devicon (assets/icons/LICENSE.txt) and custom SVGs.
-Loan, bank and IPL figures come from the linked notebooks. The clinical chart uses the résumé result. The disease signal and ODI clusters are illustrative. Open any chart for a larger view.
+The clinical chart uses the résumé result. All other project charts use illustrative data. Open any chart for a larger view.

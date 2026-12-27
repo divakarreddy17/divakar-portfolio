@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" font-family="Arial,sans-serif" fill="#183051">
+<rect width="480" height="300" fill="#fff"/>
+<text x="24" y="36" font-size="21" font-weight="bold">IPL batting performance</text>
+<text x="455" y="35" text-anchor="end" font-size="15" fill="#596e86">Illustration</text>
+<text x="24" y="83">Batter A</text><rect x="108" y="65" width="336" height="24" rx="5" fill="#edf3fa"/><rect x="108" y="65" width="324" height="24" rx="5" fill="#1863d7"/><text x="24" y="123">Batter B</text><rect x="108" y="105" width="336" height="24" rx="5" fill="#edf3fa"/><rect x="108" y="105" width="280" height="24" rx="5" fill="#276fe6"/><text x="24" y="163">Batter C</text><rect x="108" y="145" width="336" height="24" rx="5" fill="#edf3fa"/><rect x="108" y="145" width="238" height="24" rx="5" fill="#4788e9"/><text x="24" y="203">Batter D</text><rect x="108" y="185" width="336" height="24" rx="5" fill="#edf3fa"/><rect x="108" y="185" width="196" height="24" rx="5" fill="#629ff0"/><text x="24" y="243">Batter E</text><rect x="108" y="225" width="336" height="24" rx="5" fill="#edf3fa"/><rect x="108" y="225" width="149" height="24" rx="5" fill="#84b6f6"/><text x="108" y="280">Runs scored →</text>
+</svg>

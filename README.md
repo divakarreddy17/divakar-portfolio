@@ -7,7 +7,7 @@ The homepage links to about.html, projects.html, experience.html, contact.html a
 Replace Divakar_Resume.pdf in place to update the embedded viewer and downloads. The booking link opens an email enquiry. Project graphics are illustrative.
 
 ## Gallery sources
-- The portrait is Divakar Photo.png. Certificates/ contains the original PDFs and assets/ contains first-page WebP previews and notebook charts.
+- The portrait is Divakar Photo.png. Certificates/ contains the original PDFs and assets/ contains first-page WebP previews and GitHub skill badges.
 - Update certification cards in index.html and about.html together. Project cards appear in index.html and projects.html.
-- The loan, bank and IPL charts come from the public notebooks linked on their cards. The remaining three diagrams are illustrations.
+- Homepage galleries scroll continuously and pause on hover or focus. Project cards link to the relevant source or résumé.
 - Keep filename case and spaces intact on the host. Deploy the static root from the existing main branch.

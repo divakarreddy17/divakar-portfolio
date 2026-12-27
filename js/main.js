@@ -47,28 +47,38 @@ if (!reduced.matches) {
       }
     }, 85);
   }
-  for (const rail of document.querySelectorAll('.rail')) {
-    let direction = 1;
-    setInterval(() => {
-      if (document.hidden || reduced.matches || rail.matches(':hover,:focus-within') || rail.previousElementSibling?.matches('.controls:focus-within')) return;
-      if (rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1) direction = -1;
-      if (rail.scrollLeft <= 0) direction = 1;
-      rail.scrollBy({left:direction * (rail.firstElementChild.offsetWidth + 18),behavior:'smooth'});
-    },4500);
-  }
 }
 
-for (const controls of document.querySelectorAll('.controls')) {
-  const rail = controls.nextElementSibling;
-  for (const [i, button] of [...controls.children].entries()) {
-    button.onclick = () => {
-      const max = rail.scrollWidth - rail.clientWidth;
-      const step = rail.firstElementChild.offsetWidth + 18;
-      let left = rail.scrollLeft + (i ? step : -step);
-      if (i && rail.scrollLeft >= max - 1) left = 0;
-      if (!i && rail.scrollLeft <= 1) left = max;
-      rail.scrollTo({left,behavior:reduced.matches ? 'instant' : 'smooth'});
-    };
+// Move one card at a time to the end without duplicating links or IDs.
+for (const rail of document.querySelectorAll('.gallery')) {
+  let last = 0;
+  let remainder = 0;
+  let touching = false;
+  rail.addEventListener('pointerdown', () => { touching = true; });
+  for (const event of ['pointerup', 'pointercancel']) {
+    window.addEventListener(event, () => { touching = false; });
   }
-}
 
+  function advance(now) {
+    const elapsed = Math.min(now - last, 64);
+    last = now;
+    requestAnimationFrame(advance);
+    if (reduced.matches || touching || rail.matches(':focus-within, :has(details[open])') ||
+        (matchMedia('(hover:hover)').matches && rail.matches(':hover'))) return;
+    const bounds = rail.getBoundingClientRect();
+    if (bounds.bottom < 0 || bounds.top > innerHeight) return;
+    const first = rail.firstElementChild;
+    const stride = first.nextElementSibling.offsetLeft - first.offsetLeft;
+    remainder += elapsed * 0.032;
+    const pixels = Math.floor(remainder);
+    if (!pixels) return;
+    remainder -= pixels;
+    let position = rail.scrollLeft + pixels;
+    if (position >= stride) {
+      rail.append(first);
+      position -= stride;
+    }
+    rail.scrollLeft = position;
+  }
+  requestAnimationFrame(advance);
+}

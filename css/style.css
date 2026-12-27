@@ -72,18 +72,9 @@ aside{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;color:var(--muted);fon
 aside span{background:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:18px}
 .rail{display:flex;gap:18px;overflow:auto;padding:16px 6px 24px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .rail article{flex:0 0 248px}
-.tools a{min-width:82px;text-align:center;font-size:11px}
-.tools b,.panel .cards b{display:block;margin:0 auto 14px;font-size:23px;color:var(--blue)}
-.tools a:nth-child(3n) b{color:var(--green)}
-.tools a:nth-child(3n+1) b{color:var(--purple)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px}
 .cert,.project{overflow:hidden;font-size:12px;padding:16px}
-.art{background:linear-gradient(125deg,#54a2ff29,#7d52fa14),var(--soft);color:var(--blue);display:grid;place-items:center;min-height:144px;font:800 38px Consolas,monospace;margin:-16px -16px 20px}
-.project .art{margin:20px 0 0;min-height:160px;padding:12px;border-radius:6px}
-.art svg{stroke:var(--blue);stroke-width:3;fill:none}
-.art rect,.art circle{fill:var(--blue)}
 .project h3{margin:-16px -16px 20px;padding:18px;background:var(--soft);border-bottom:1px solid var(--line)}
-.project h3:before{content:"◈";color:var(--green);margin-right:12px}
 summary{color:var(--blue);cursor:pointer}
 .filters{display:flex;gap:22px}
 .filters button{font:600 13px Inter,Arial;color:var(--muted);padding:8px}
@@ -144,21 +135,23 @@ html{scroll-padding-top:115px}
 
 /* Portrait and document galleries */
 .profile img{width:76%;height:auto;border-radius:50%;box-shadow:0 0 0 9px var(--bg)}
-.controls{display:flex;justify-content:center;gap:10px}
-.controls button{border:1px solid var(--line);background:var(--bg);border-radius:50%;width:37px;height:37px}
-.controls button:hover{background:var(--blue);color:var(--bg)}
-.gallery{scroll-snap-type:x proximity}
-.gallery article{scroll-snap-align:start;flex-basis:min(290px,86%)}
+.gallery{overflow-anchor:none;scrollbar-width:none}
+.gallery article{flex-basis:min(290px,86%)}
 .cert a,.project:not([hidden]){display:flex;flex-direction:column}
 .cert a{height:100%}
-.cert img,.plot img{width:100%;height:174px;object-fit:contain;background:white;border-radius:6px}
+.cert img{width:100%;height:174px;object-fit:contain;background:white;border-radius:6px}
 .cert span,.source{display:block;color:var(--blue);padding-top:14px;font-weight:700}
 .cert span{margin-top:auto}
 .cert:hover,.project:hover{border-color:var(--blue)}
 .project aside{margin-top:auto;padding:16px 0}
-.project .art{margin:0 0 8px}
-.project small{color:var(--muted)}
-.plot img{height:196px}
 .source{border-top:1px solid var(--line);margin-top:14px}
 .training{text-align:center;margin:26px auto;max-width:700px}
 @media(max-width:520px){.gallery article{flex-basis:92%}}
+.tools{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+.tools img{height:34px;border-radius:5px}
+.project h3{display:flex;align-items:center;gap:12px;min-height:78px}
+.project h3 svg{width:26px;flex:none;fill:none;stroke:var(--green);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.gallery::-webkit-scrollbar{display:none}
+.gallery .project{flex-basis:min(316px,89%)}
+@media(prefers-reduced-motion:reduce){.gallery{scrollbar-width:thin}.gallery::-webkit-scrollbar{display:block}}
+.gallery .cert{flex-basis:clamp(34%,300px,89%)}

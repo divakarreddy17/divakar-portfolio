@@ -38,7 +38,7 @@ if (!reduced.matches) {
     const value = title.textContent;
     title.setAttribute('aria-label',value);
     title.style.minHeight = title.offsetHeight + 'px';
-    let count = value.indexOf('&');
+    let count = value.indexOf(' ');
     const timer = setInterval(() => {
       title.textContent = value.slice(0, ++count);
       if (count >= value.length) {

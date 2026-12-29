@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" font-family="Arial,sans-serif" fill="#183051">
+<title>Wastewater surveillance in Hyderabad</title>
+<desc>Twenty symbols represent the study sites. The layout is illustrative, not a geographic map.</desc>
+<rect width="480" height="300" fill="#fff"/>
+<text x="24" y="36" font-size="21" font-weight="bold">Hyderabad wastewater surveillance</text>
+<text x="24" y="64" fill="#526882" font-size="16">December 2021 – April 2024</text>
+<defs>
+<g id="site"><path d="M0 13C-4 7-10 2-10-4a10 10 0 0 1 20 0C10 2 4 7 0 13Z" fill="#08786e"/><circle cy="-4" r="4" fill="white"/></g>
+</defs>
+<rect x="24" y="85" width="224" height="162" rx="12" fill="#eef8f8"/>
+<use href="#site" x="54" y="111"/>
+<use href="#site" x="95" y="111"/>
+<use href="#site" x="136" y="111"/>
+<use href="#site" x="177" y="111"/>
+<use href="#site" x="218" y="111"/>
+<use href="#site" x="54" y="148"/>
+<use href="#site" x="95" y="148"/>
+<use href="#site" x="136" y="148"/>
+<use href="#site" x="177" y="148"/>
+<use href="#site" x="218" y="148"/>
+<use href="#site" x="54" y="185"/>
+<use href="#site" x="95" y="185"/>
+<use href="#site" x="136" y="185"/>
+<use href="#site" x="177" y="185"/>
+<use href="#site" x="218" y="185"/>
+<use href="#site" x="54" y="222"/>
+<use href="#site" x="95" y="222"/>
+<use href="#site" x="136" y="222"/>
+<use href="#site" x="177" y="222"/>
+<use href="#site" x="218" y="222"/>
+<text x="352" y="161" text-anchor="middle" font-size="65" font-weight="bold" fill="#1863d7">20</text>
+<text x="352" y="190" text-anchor="middle" font-size="19">sampling sites</text>
+<path d="M284 213q17-11 34 0t34 0t34 0t34 0 M284 225q17-11 34 0t34 0t34 0t34 0" stroke="#1863d7" stroke-width="3" stroke-linecap="round" fill="none"/>
+<text x="24" y="278" font-size="15" fill="#526882">Site count illustration · locations not shown</text>
+</svg>

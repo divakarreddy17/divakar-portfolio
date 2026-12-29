@@ -26,7 +26,7 @@ for (const filter of filters) {
   filter.onclick = () => {
     for (const item of filters) item.setAttribute('aria-pressed',String(item === filter));
     for (const card of document.querySelectorAll('.project')) {
-      card.hidden = filter !== filters[0] && card.dataset.lang !== filter.textContent;
+      card.hidden = filter !== filters[0] && !card.dataset.lang.split(' ').includes(filter.textContent);
     }
   };
 }
